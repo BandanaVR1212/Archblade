@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archblade: Refreshed – a hack and slash game by Bandana</title>
+<meta name="description" content="Archblade: Refreshed is a refreshed release of the hack and slash game by Bandana, built for Android with Windows and iOS coming after release.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#13222a;
+  --steel:#a9bcc6;
+  --bone:#ece8df;
+  --blood:#c2303a;
+  --slate:#22363f;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--abyss);color:var(--bone);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blood);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:10;background:var(--abyss);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.75rem clamp(1rem,5vw,4rem);border-bottom:1px solid var(--slate)}
+.logo{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:.06em;text-decoration:none}
+nav{display:flex;gap:.25rem}
+nav a{font:600 1.15rem var(--display);letter-spacing:.05em;color:var(--steel);text-decoration:none;padding:.5rem 1rem;border-bottom:3px solid transparent}
+nav a:hover{color:var(--bone);border-bottom-color:var(--blood)}
+
+.wrap{max-width:68rem;margin:0 auto;padding:0 clamp(1rem,5vw,4rem)}
+
+/* Hero: the title is cut in two by one diagonal slash */
+.hero{padding:clamp(3rem,10vw,8rem) 0 clamp(3rem,8vw,6rem)}
+.title{position:relative;font-family:var(--display);font-weight:800;line-height:.85;font-size:clamp(4.5rem,21vw,16rem);letter-spacing:.01em;margin-bottom:2rem;user-select:none}
+.title span{display:block}
+.title .top{clip-path:polygon(0 0,100% 0,100% 38%,0 62%)}
+.title .bottom{position:absolute;inset:0;clip-path:polygon(0 66%,100% 42%,100% 100%,0 100%);transform:translate(.6%,3%);color:var(--steel)}
+.tagline{max-width:34rem;font-size:1.35rem}
+.by{color:var(--steel);margin-top:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.25rem}
+.btn{font:800 1.2rem var(--display);letter-spacing:.06em;text-decoration:none;padding:.7rem 1.6rem;border:2px solid var(--bone);background:none;color:var(--bone);cursor:pointer}
+.btn:hover{background:var(--bone);color:var(--abyss)}
+.btn.primary{background:var(--blood);border-color:var(--blood)}
+.btn.primary:hover{background:var(--bone);border-color:var(--bone);color:var(--abyss)}
+
+.title small{display:block;font-size:.5em;line-height:1;margin-top:.12em;letter-spacing:.03em}
+.quote{font:800 clamp(1.8rem,5vw,3rem)/1.1 var(--display);letter-spacing:.03em;max-width:36rem;margin-bottom:1rem}
+.countdown{margin-top:3rem}
+.cd-label{font:600 1.15rem var(--display);letter-spacing:.05em;color:var(--steel);margin-bottom:.75rem}
+.cd-units{display:flex;flex-wrap:wrap;gap:1.5rem}
+.unit{border-left:4px solid var(--blood);padding-left:.9rem;min-width:5.5rem}
+.unit .num{display:block;font:800 clamp(2.6rem,8vw,4.5rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.unit .lab{display:block;color:var(--steel)}
+.cd-done{font:800 2rem var(--display)}
+.features{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));border-top:1px solid var(--steel);margin-top:1.5rem}
+.features li{border-bottom:1px solid var(--slate);font-size:1.2rem}
+.features{align-items:start}
+.features summary{list-style:none;cursor:pointer;padding:.9rem 1rem .9rem 1.6rem;position:relative}
+.features summary::-webkit-details-marker{display:none}
+.features summary::before{content:"+";position:absolute;left:0;color:var(--blood);font:800 1.3rem var(--display)}
+.features details[open] summary::before{content:"2";animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.5) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.features summary:hover{color:var(--steel)}
+.features details p{font-size:1rem;color:var(--steel);margin:0 0 1rem 1.6rem;padding-right:1rem}
+.features li.more{padding:.9rem 1rem .9rem 1.6rem;color:var(--steel)}
+.post{border-left:4px solid var(--blood);padding-left:1.1rem;margin-bottom:2rem}
+.post time{display:block;color:var(--steel);font-size:.95rem}
+.post h3{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);letter-spacing:.03em;margin:.2rem 0 .5rem}
+.post p{margin-bottom:0}
+.band{border-top:1px solid var(--slate);padding:clamp(2.5rem,7vw,5rem) 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1;margin-bottom:1.5rem}
+p{max-width:40rem;margin-bottom:1.1rem}
+.muted{color:var(--steel)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:2.5rem;border-top:1px solid var(--steel)}
+.facts div{padding:1.25rem 1.25rem 1.25rem 0;border-bottom:1px solid var(--slate)}
+.facts dt{font:600 1.1rem var(--display);color:var(--steel);letter-spacing:.04em}
+.facts dd{font-size:1.25rem}
+
+.contact-card{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;max-width:40rem;padding:1.5rem;background:var(--slate);border-left:6px solid var(--blood)}
+.contact-card .label{font:600 1.1rem var(--display);color:var(--steel);letter-spacing:.04em}
+.contact-card .handle{font:800 2rem var(--display);letter-spacing:.03em;word-break:break-all}
+.copied{min-height:1.6rem;color:var(--steel);margin-top:.75rem}
+
+footer{padding:1.5rem clamp(1rem,5vw,4rem);border-top:1px solid var(--slate);color:var(--steel);font-size:.95rem}
+
+@media (max-width:30rem){nav a{padding:.5rem .6rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.features details[open] summary::before{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">ARCHBLADE: REFRESHED</a>
+  <nav aria-label="Page sections">
+    <a href="#top">Home</a>
+    <a href="#news">News</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HOME -->
+  <div class="wrap hero">
+    <h1 class="title" aria-label="Archblade: Refreshed">
+      <span class="top" aria-hidden="true">ARCH<br>BLADE<small>REFRESHED</small></span>
+      <span class="bottom" aria-hidden="true">ARCH<br>BLADE<small>REFRESHED</small></span>
+    </h1>
+    <!-- EDIT: the game quote -->
+    <p class="quote">Slash, Buy, Slash Bosses, Play Online</p>
+    <p class="by">Made by Bandana</p>
+    <div class="actions">
+      <!-- EDIT: put your real download / store link in a button here -->
+      <a class="btn primary" href="#about">Learn more</a>
+      <a class="btn" href="#features">See the features</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="countdown" role="timer" aria-label="Game release countdown">
+      <p class="cd-label">Game release in:</p>
+      <div class="cd-units" id="cd">
+        <div class="unit"><span class="num" id="cd-d">--</span><span class="lab">days</span></div>
+        <div class="unit"><span class="num" id="cd-h">--</span><span class="lab">hours</span></div>
+        <div class="unit"><span class="num" id="cd-m">--</span><span class="lab">minutes</span></div>
+        <div class="unit"><span class="num" id="cd-s">--</span><span class="lab">seconds</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <!-- EDIT: to add a post, copy a whole <article> block below and paste it ABOVE the others (newest first). Change the date, title and text. -->
+  <section class="band" id="news">
+    <div class="wrap">
+      <h2>News</h2>
+
+      <article class="post">
+        <time datetime="2026-12-18">18 December 2026</time>
+        <h3>Website release</h3>
+        <p>The Archblade: Refreshed website is now live. Check back here for news and updates before the game release.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band" id="about">
+    <div class="wrap">
+      <h2>About the game</h2>
+      <!-- EDIT: write your own description of Archblade here -->
+      <p>Archblade is a hack and slash game made by Bandana, and Archblade: Refreshed is its refreshed release with new features. Fast, close-range combat is at the heart of it: you fight with a blade and take down whatever stands in front of you.</p>
+      <p>Archblade is mostly focused on Android. After the release of the Refreshed version, the game will also come to other platforms such as Windows and iOS.</p>
+      <dl class="facts">
+        <div><dt>Genre</dt><dd>Hack and slash</dd></div>
+        <div><dt>Developer</dt><dd>Bandana</dd></div>
+        <div><dt>Version</dt><dd>Archblade: Refreshed</dd></div>
+        <!-- EDIT: add rows like Release date or Price -->
+        <div><dt>Platform</dt><dd>Android</dd></div>
+        <div><dt>Coming later</dt><dd>Windows and iOS, after the Refreshed release</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="band" id="features">
+    <div class="wrap">
+      <h2>What's new in Refreshed</h2>
+      <p class="muted">Planned features. This list may change before release. Click a feature to see what it adds.</p>
+      <ul class="features">
+        <li><details><summary>Online Mode</summary><p>This feature will add online play into the game, meaning you can now play Archblade online.</p></details></li>
+        <li><details><summary>Abilities</summary><p>This feature will add abilities into the game, meaning you can now use special moves on top of your normal attacks.</p></details></li>
+        <li><details><summary>Roulette Wheel</summary><p>This feature will add a roulette wheel into the game, meaning you can now spin the wheel and see what you get.</p></details></li>
+        <li><details><summary>Bosses</summary><p>This feature will add new bosses into the game, meaning there are now bigger enemies to fight and slash.</p></details></li>
+        <li><details><summary>UGC Bosses</summary><p>This feature will add User Generated Content bosses into the game, meaning you can now make and post your own bosses.</p></details></li>
+        <li><details><summary>Challenges</summary><p>This feature will add challenges into the game, meaning you now have specific goals to complete.</p></details></li>
+        <li><details><summary>UGC Challenges</summary><p>This feature will add User Generated Content challenges into the game, meaning you can now make and post your own challenges.</p></details></li>
+        <li><details><summary>In Game Editor</summary><p>This feature will add an editor into the game, meaning you can now build your own content without leaving the game.</p></details></li>
+        <li><details><summary>Report Log</summary><p>This feature will add a report log into the game, meaning you can now report bad or broken content.</p></details></li>
+        <li><details><summary>Cosmetics</summary><p>This feature will add cosmetics into the game, meaning you can now change how your character looks.</p></details></li>
+        <li><details><summary>Weapons</summary><p>This feature will add new weapons into the game, meaning you have more ways to slash.</p></details></li>
+        <li><details><summary>New Currency</summary><p>This feature will add a new currency into the game, meaning there is something new to earn and spend.</p></details></li>
+        <li><details><summary>Creativity Points (UGC currency)</summary><p>This feature will add Creativity Points into the game, meaning you now have a currency made for User Generated Content.</p></details></li>
+        <li><details><summary>Music</summary><p>This feature will add music into the game, meaning your fights now have a soundtrack.</p></details></li>
+        <li><details><summary>Voice Lines</summary><p>This feature will add voice lines into the game, meaning characters can now speak while you play.</p></details></li>
+        <li class="more">...and more</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Questions, bug reports, or feedback about Archblade? Message me on Discord.</p>
+      <div class="contact-card">
+        <div>
+          <div class="label">Discord</div>
+          <div class="handle" id="discord">ilovepoland22</div>
+        </div>
+        <button class="btn" id="copy" type="button">Copy username</button>
+      </div>
+      <p class="copied" id="copied" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Bandana. Archblade: Refreshed is a work in progress.</footer>
+
+<script>
+(function(){
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Only one feature can be open at a time
+  var feats = document.querySelectorAll(".features details");
+  feats.forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if (!d.open) return;
+      feats.forEach(function(o){ if (o !== d) o.open = false; });
+    });
+  });
+
+  // Counts down to midnight (your local time) on 2 February 2027
+  var target = new Date(2027, 1, 2, 0, 0, 0).getTime();
+  var box = document.getElementById("cd");
+  function pad(n){ return n < 10 ? "0"+n : ""+n; }
+  function tick(){
+    var left = target - Date.now();
+    if (left <= 0){
+      box.innerHTML = '<p class="cd-done">The countdown has ended.</p>';
+      clearInterval(timer);
+      return;
+    }
+    var sec = Math.floor(left/1000);
+    document.getElementById("cd-d").textContent = Math.floor(sec/86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(sec%86400/3600));
+    document.getElementById("cd-m").textContent = pad(Math.floor(sec%3600/60));
+    document.getElementById("cd-s").textContent = pad(sec%60);
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+  document.getElementById("copy").addEventListener("click", function(){
+    var name = document.getElementById("discord").textContent;
+    var note = document.getElementById("copied");
+    function ok(){ note.textContent = "Copied " + name + " to your clipboard."; }
+    function fail(){ note.textContent = "Couldn't copy. Select the username and copy it manually."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(name).then(ok, fail);
+    } else { fail(); }
+  });
+})();
+</script>
+</body>
+</html>
